@@ -1,0 +1,811 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WB Gram Panchayat Practice Set - 01 (With Timer)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        /* Sticky Timer Style */
+        .timer-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .timer-low {
+            color: #e74c3c !important;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0.6; }
+        }
+        .container {
+            max-width: 850px;
+            margin: 50px auto 0 auto; /* Added margin-top to clear sticky timer */
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+        .section-title {
+            background-color: #e8f8f5;
+            color: #117a65;
+            padding: 10px 15px;
+            border-left: 5px solid #117a65;
+            margin-top: 35px;
+            font-weight: bold;
+            font-size: 1.2em;
+            border-radius: 0 4px 4px 0;
+        }
+        .question-box {
+            margin-bottom: 20px;
+            padding: 20px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media(max-width: 600px) {
+            .options { grid-template-columns: 1fr; }
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option-label:hover {
+            background: #f0f0f0;
+        }
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: 0.3s;
+        }
+        .btn-submit:hover {
+            background: #219653;
+        }
+        .btn-submit:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        #result-box {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #eaf2f8;
+            border-left: 6px solid #2980b9;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .correct {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724 !important;
+            font-weight: bold;
+        }
+        .incorrect {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24 !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sticky Live Timer -->
+<div class="timer-container" id="timerDisplay">অবশিষ্ট সময়: ৪০:০০ মিনিট</div>
+
+<div class="container">
+    <h1>গ্রাম পঞ্চায়েত প্র্যাকটিস সেট - 01</h1>
+    <div class="subtitle">Mock Test (Marking: Correct +1 | Wrong -0.25 | Time: 40 Mins)</div>
+    
+    <form id="quizForm">
+
+        <!-- সাধারণ জ্ঞান -->
+        <div class="section-title">সাধারণ জ্ঞান</div>
+        
+        <div class="question-box" data-qno="1" data-answer="B">
+            <div class="question-text">1. _______________ UNESCO বিশ্ব ঐতিহ্যবাহী স্থান হিসেবে স্বীকৃতি দেওয়া হয় কত সালে?[span_0](start_span)[span_0](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q1" value="A"> A) ১৯৮৩ সালে[span_1](start_span)[span_1](end_span)</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> B) ১৯৮৭ সালে[span_2](start_span)[span_2](end_span)</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> C) ১৯৯৫ সালে[span_3](start_span)[span_3](end_span)</label>
+                <label class="option-label"><input type="radio" name="q1" value="D"> D) ১৯৯৭ সালে[span_4](start_span)[span_4](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="2" data-answer="A">
+            <div class="question-text">2. পশ্চিমবঙ্গের পঞ্চায়েত ব্যবস্থা কত স্তর বিশিষ্ট?[span_5](start_span)[span_5](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q2" value="A"> A) ত্রি-স্তর[span_6](start_span)[span_6](end_span)</label>
+                <label class="option-label"><input type="radio" name="q2" value="B"> B) দ্বি-স্তর[span_7](start_span)[span_7](end_span)</label>
+                <label class="option-label"><input type="radio" name="q2" value="C"> C) চার-স্তর[span_8](start_span)[span_8](end_span)</label>
+                <label class="option-label"><input type="radio" name="q2" value="D"> D) এক-স্তর[span_9](start_span)[span_9](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="3" data-answer="D">
+            <div class="question-text">3. রেগুলেটিং অ্যাক্ট কত সালে পাস হয়?[span_10](start_span)[span_10](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q3" value="A"> A) ১৮৮৩ সালে[span_11](start_span)[span_11](end_span)</label>
+                <label class="option-label"><input type="radio" name="q3" value="B"> B) ১৭৮৪ সালে[span_12](start_span)[span_12](end_span)</label>
+                <label class="option-label"><input type="radio" name="q3" value="C"> C) ১৭৭৪ সালে[span_13](start_span)[span_13](end_span)</label>
+                <label class="option-label"><input type="radio" name="q3" value="D"> D) ১৭৭৩ সালে[span_14](start_span)[span_14](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="4" data-answer="B">
+            <div class="question-text">4. কাকে রাসায়নিক দূত বলা হয়?[span_15](start_span)[span_15](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q4" value="A"> A) উৎসেচক[span_16](start_span)[span_16](end_span)</label>
+                <label class="option-label"><input type="radio" name="q4" value="B"> B) হরমোন[span_17](start_span)[span_17](end_span)</label>
+                <label class="option-label"><input type="radio" name="q4" value="C"> C) শুক্রাণু[span_18](start_span)[span_18](end_span)</label>
+                <label class="option-label"><input type="radio" name="q4" value="D"> D) কোনোটিই নয়[span_19](start_span)[span_19](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="5" data-answer="C">
+            <div class="question-text">5. "দেশবন্ধু" কার উপাধি?[span_20](start_span)[span_20](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q5" value="A"> A) রবীন্দ্রনাথ ঠাকুর[span_21](start_span)[span_21](end_span)</label>
+                <label class="option-label"><input type="radio" name="q5" value="B"> B) সুভাষচন্দ্র বসু[span_22](start_span)[span_22](end_span)</label>
+                <label class="option-label"><input type="radio" name="q5" value="C"> C) চিত্তরঞ্জন দাশ[span_23](start_span)[span_23](end_span)</label>
+                <label class="option-label"><input type="radio" name="q5" value="D"> D) বিপিনচন্দ্র পাল[span_24](start_span)[span_24](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="6" data-answer="B">
+            <div class="question-text">6. 'বন্দে মাতরম' গানটির রচয়িতা কে?[span_25](start_span)[span_25](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q6" value="A"> A) রবীন্দ্রনাথ ঠাকুর[span_26](start_span)[span_26](end_span)</label>
+                <label class="option-label"><input type="radio" name="q6" value="B"> B) বঙ্কিমচন্দ্র চট্টোপাধ্যায়[span_27](start_span)[span_27](end_span)</label>
+                <label class="option-label"><input type="radio" name="q6" value="C"> C) সুভাষচন্দ্র বসু[span_28](start_span)[span_28](end_span)</label>
+                <label class="option-label"><input type="radio" name="q6" value="D"> D) স্বামী বিবেকানন্দ[span_29](start_span)[span_29](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="7" data-answer="C">
+            <div class="question-text">7. সৌরজগতের সবচেয়ে কাছের নক্ষত্রের নাম কি?[span_30](start_span)[span_30](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q7" value="A"> A) সিরিয়াস[span_31](start_span)[span_31](end_span)</label>
+                <label class="option-label"><input type="radio" name="q7" value="B"> B) গ্যানিমিডি[span_32](start_span)[span_32](end_span)</label>
+                <label class="option-label"><input type="radio" name="q7" value="C"> C) প্রক্সিমা সেন্টাউরি[span_33](start_span)[span_33](end_span)</label>
+                <label class="option-label"><input type="radio" name="q7" value="D"> D) ডেইমস[span_34](start_span)[span_34](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="8" data-answer="D">
+            <div class="question-text">8. ভারতে অবস্থিত হিমালয় পর্বতের সর্বোচ্চ শৃঙ্গ কোনটি?[span_35](start_span)[span_35](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q8" value="A"> A) অন্নপূর্ণা[span_36](start_span)[span_36](end_span)</label>
+                <label class="option-label"><input type="radio" name="q8" value="B"> B) নন্দাদেবী[span_37](start_span)[span_37](end_span)</label>
+                <label class="option-label"><input type="radio" name="q8" value="C"> C) মাউন্ট এভারেস্ট[span_38](start_span)[span_38](end_span)</label>
+                <label class="option-label"><input type="radio" name="q8" value="D"> D) কাঞ্চনজঙ্ঘা</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="9" data-answer="B">
+            <div class="question-text">9. _______________ প্রধান নদী কোনটি?[span_39](start_span)[span_39](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q9" value="A"> A) গোদাবরী[span_40](start_span)[span_40](end_span)</label>
+                <label class="option-label"><input type="radio" name="q9" value="B"> B) গঙ্গা</label>
+                <label class="option-label"><input type="radio" name="q9" value="C"> C) নর্মদা[span_41](start_span)[span_41](end_span)</label>
+                <label class="option-label"><input type="radio" name="q9" value="D"> D) তিস্তা</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="10" data-answer="D">
+            <div class="question-text">10. কোন বেদকে "জাদুবিদ্যার বেদ" বলা হয়?[span_42](start_span)[span_42](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q10" value="A"> A) ঋগ্বেদ[span_43](start_span)[span_43](end_span)</label>
+                <label class="option-label"><input type="radio" name="q10" value="B"> B) যজুর্বেদ[span_44](start_span)[span_44](end_span)</label>
+                <label class="option-label"><input type="radio" name="q10" value="C"> C) সামবেদ[span_45](start_span)[span_45](end_span)</label>
+                <label class="option-label"><input type="radio" name="q10" value="D"> D) অথর্ববেদ[span_46](start_span)[span_46](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="11" data-answer="D">
+            <div class="question-text">11. WTO কত সালে প্রতিষ্ঠিত হয়?[span_47](start_span)[span_47](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q11" value="A"> A) 1969[span_48](start_span)[span_48](end_span)</label>
+                <label class="option-label"><input type="radio" name="q11" value="B"> B) 1949[span_49](start_span)[span_49](end_span)</label>
+                <label class="option-label"><input type="radio" name="q11" value="C"> C) 1945[span_50](start_span)[span_50](end_span)</label>
+                <label class="option-label"><input type="radio" name="q11" value="D"> D) 1995[span_51](start_span)[span_51](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="12" data-answer="B">
+            <div class="question-text">12. চিংড়ির রক্তরঞ্জক কী?[span_52](start_span)[span_52](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q12" value="A"> A) হিমোগ্লোবিন[span_53](start_span)[span_53](end_span)</label>
+                <label class="option-label"><input type="radio" name="q12" value="B"> B) হিমোসায়ানিন[span_54](start_span)[span_54](end_span)</label>
+                <label class="option-label"><input type="radio" name="q12" value="C"> C) হিমোএরিথ্রিন[span_55](start_span)[span_55](end_span)</label>
+                <label class="option-label"><input type="radio" name="q12" value="D"> D) মায়াগ্লোবিন[span_56](start_span)[span_56](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="13" data-answer="B">
+            <div class="question-text">13. কোন পরিকল্পনায় ভারত পরপর দুটি যুদ্ধের সম্মুখীন হয়েছিল?[span_57](start_span)[span_57](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q13" value="A"> A) দ্বিতীয় পরিকল্পনা[span_58](start_span)[span_58](end_span)</label>
+                <label class="option-label"><input type="radio" name="q13" value="B"> B) তৃতীয় পরিকল্পনা[span_59](start_span)[span_59](end_span)</label>
+                <label class="option-label"><input type="radio" name="q13" value="C"> C) চতুর্থ পরিকল্পনা[span_60](start_span)[span_60](end_span)</label>
+                <label class="option-label"><input type="radio" name="q13" value="D"> D) পঞ্চম পরিকল্পনা[span_61](start_span)[span_61](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="14" data-answer="C">
+            <div class="question-text">14. Au কার সংকেত?[span_62](start_span)[span_62](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q14" value="A"> A) nickel[span_63](start_span)[span_63](end_span)</label>
+                <label class="option-label"><input type="radio" name="q14" value="B"> B) রুপো[span_64](start_span)[span_64](end_span)</label>
+                <label class="option-label"><input type="radio" name="q14" value="C"> C) সোনা[span_65](start_span)[span_65](end_span)</label>
+                <label class="option-label"><input type="radio" name="q14" value="D"> D) তামা[span_66](start_span)[span_66](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="15" data-answer="C">
+            <div class="question-text">15. তরাইনের প্রথম যুদ্ধ কত সালে?[span_67](start_span)[span_67](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q15" value="A"> A) 1192 সালে[span_68](start_span)[span_68](end_span)</label>
+                <label class="option-label"><input type="radio" name="q15" value="B"> B) 1190 সালে[span_69](start_span)[span_69](end_span)</label>
+                <label class="option-label"><input type="radio" name="q15" value="C"> C) 1191 সালে[span_70](start_span)[span_70](end_span)</label>
+                <label class="option-label"><input type="radio" name="q15" value="D"> D) 1194 সালে[span_71](start_span)[span_71](end_span)</label>
+            </div>
+        </div>
+
+        <!-- ইংলিশ -->
+        <div class="section-title">English</div>
+
+        <div class="question-box" data-qno="16" data-answer="A">
+            <div class="question-text">16. Synonym of "Brisk[span_72](start_span)"[span_72](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q16" value="A"> A) Quick[span_73](start_span)[span_73](end_span)</label>
+                <label class="option-label"><input type="radio" name="q16" value="B"> B) Lazy[span_74](start_span)[span_74](end_span)</label>
+                <label class="option-label"><input type="radio" name="q16" value="C"> C) Weak[span_75](start_span)[span_75](end_span)</label>
+                <label class="option-label"><input type="radio" name="q16" value="D"> D) Late[span_76](start_span)[span_76](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="17" data-answer="B">
+            <div class="question-text">17. Antonym of "Strong[span_77](start_span)"[span_77](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q17" value="A"> A) Powerful[span_78](start_span)[span_78](end_span)</label>
+                <label class="option-label"><input type="radio" name="q17" value="B"> B) Weak[span_79](start_span)[span_79](end_span)</label>
+                <label class="option-label"><input type="radio" name="q17" value="C"> C) Fit[span_80](start_span)[span_80](end_span)</label>
+                <label class="option-label"><input type="radio" name="q17" value="D"> D) Hard[span_81](start_span)[span_81](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="18" data-answer="B">
+            <div class="question-text">18. Synonym of "Bright[span_82](start_span)"[span_82](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q18" value="A"> A) Dull[span_83](start_span)[span_83](end_span)</label>
+                <label class="option-label"><input type="radio" name="q18" value="B"> B) Shiny[span_84](start_span)[span_84](end_span)</label>
+                <label class="option-label"><input type="radio" name="q18" value="C"> C) Dark[span_85](start_span)[span_85](end_span)</label>
+                <label class="option-label"><input type="radio" name="q18" value="D"> D) Slow[span_86](start_span)[span_86](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="19" data-answer="B">
+            <div class="question-text">19. The cat is ______ the chair. (Preposition)[span_87](start_span)[span_87](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q19" value="A"> A) under[span_88](start_span)[span_88](end_span)</label>
+                <label class="option-label"><input type="radio" name="q19" value="B"> B) on[span_89](start_span)[span_89](end_span)</label>
+                <label class="option-label"><input type="radio" name="q19" value="C"> C) for[span_90](start_span)[span_90](end_span)</label>
+                <label class="option-label"><input type="radio" name="q19" value="D"> D) in[span_91](start_span)[span_91](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="20" data-answer="A">
+            <div class="question-text">20. He is sitting ______ the room. (Preposition)[span_92](start_span)[span_92](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q20" value="A"> A) in[span_93](start_span)[span_93](end_span)</label>
+                <label class="option-label"><input type="radio" name="q20" value="B"> B) on[span_94](start_span)[span_94](end_span)</label>
+                <label class="option-label"><input type="radio" name="q20" value="C"> C) at</label>
+                <label class="option-label"><input type="radio" name="q20" value="D"> D) by[span_95](start_span)[span_95](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="21" data-answer="A">
+            <div class="question-text">21. They make a cake. (Voice Change)[span_96](start_span)[span_96](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q21" value="A"> A) A cake is made by them[span_97](start_span)[span_97](end_span)</label>
+                <label class="option-label"><input type="radio" name="q21" value="B"> B) A cake was making by them[span_98](start_span)[span_98](end_span)</label>
+                <label class="option-label"><input type="radio" name="q21" value="C"> C) A cake is make by them[span_99](start_span)[span_99](end_span)</label>
+                <label class="option-label"><input type="radio" name="q21" value="D"> D) A cake made by them[span_100](start_span)[span_100](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="22" data-answer="A">
+            <div class="question-text">22. She looked ______ the word in the dictionary. (Phrasal verb)[span_101](start_span)[span_101](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q22" value="A"> A) up[span_102](start_span)[span_102](end_span)</label>
+                <label class="option-label"><input type="radio" name="q22" value="B"> B) off[span_103](start_span)[span_103](end_span)</label>
+                <label class="option-label"><input type="radio" name="q22" value="C"> C) out[span_104](start_span)[span_104](end_span)</label>
+                <label class="option-label"><input type="radio" name="q22" value="D"> D) in[span_105](start_span)[span_105](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="23" data-answer="A">
+            <div class="question-text">23. A book where daily events are recorded. (One word)[span_106](start_span)[span_106](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q23" value="A"> A) Diary[span_107](start_span)[span_107](end_span)</label>
+                <label class="option-label"><input type="radio" name="q23" value="B"> B) Biography[span_108](start_span)[span_108](end_span)</label>
+                <label class="option-label"><input type="radio" name="q23" value="C"> C) Novel[span_109](start_span)[span_109](end_span)</label>
+                <label class="option-label"><input type="radio" name="q23" value="D"> D) Essay[span_110](start_span)[span_110](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="24" data-answer="B">
+            <div class="question-text">24. Choose the correctly spelt word:[span_111](start_span)[span_111](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q24" value="A"> A) Accomodation[span_112](start_span)[span_112](end_span)</label>
+                <label class="option-label"><input type="radio" name="q24" value="B"> B) Accommodation[span_113](start_span)[span_113](end_span)</label>
+                <label class="option-label"><input type="radio" name="q24" value="C"> C) Acommodation[span_114](start_span)[span_114](end_span)</label>
+                <label class="option-label"><input type="radio" name="q24" value="D"> D) Accommadation[span_115](start_span)[span_115](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="25" data-answer="B">
+            <div class="question-text">25. Choose the correct plural of "Child[span_116](start_span)"[span_116](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q25" value="A"> A) Childs[span_117](start_span)[span_117](end_span)</label>
+                <label class="option-label"><input type="radio" name="q25" value="B"> B) Children[span_118](start_span)[span_118](end_span)</label>
+                <label class="option-label"><input type="radio" name="q25" value="C"> C) Childes[span_119](start_span)[span_119](end_span)</label>
+                <label class="option-label"><input type="radio" name="q25" value="D"> D) Childrens[span_120](start_span)[span_120](end_span)</label>
+            </div>
+        </div>
+
+        <!-- গণিত -->
+        <div class="section-title">গণিত</div>
+
+        <div class="question-box" data-qno="26" data-answer="D">
+            <div class="question-text">26. 10 টাকা দরে 11টি করে আপেল কিনে, 11 টাকা দরে 10টি আপেল বিক্রি করায় লাভের হার শতকরা কত হবে?[span_121](start_span)[span_121](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q26" value="A"> A) 10%[span_122](start_span)[span_122](end_span)</label>
+                <label class="option-label"><input type="radio" name="q26" value="B"> B) 11%[span_123](start_span)[span_123](end_span)</label>
+                <label class="option-label"><input type="radio" name="q26" value="C"> C) 15%[span_124](start_span)[span_124](end_span)</label>
+                <label class="option-label"><input type="radio" name="q26" value="D"> D) 21%[span_125](start_span)[span_125](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="27" data-answer="B">
+            <div class="question-text">27. এক ব্যক্তি কোনও জিনিস বিক্রয় করে 10% লাভ করেন। যদি তিনি ওটিকে দ্বিগুণ দামে বিক্রয় করেন তাহলে লাভের হার কত হবে?[span_126](start_span)[span_126](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q27" value="A"> A) 80%[span_127](start_span)[span_127](end_span)</label>
+                <label class="option-label"><input type="radio" name="q27" value="B"> B) 120%</label>
+                <label class="option-label"><input type="radio" name="q27" value="C"> C) 110%[span_128](start_span)[span_128](end_span)</label>
+                <label class="option-label"><input type="radio" name="q27" value="D"> D) 120%[span_129](start_span)[span_129](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="28" data-answer="C">
+            <div class="question-text">28. একটি নৌকার নির্দিষ্ট দূরত্ব যেতে অনুকূলে 10 ঘণ্টা এবং প্রতিকূলে 20 ঘণ্টা করে সময় লাগে। স্থির জলে নৌকার গতিবেগ ঘণ্টায় 9 কিলোমিটার হলে, স্থানটির দূরত্ব কত ছিল?[span_130](start_span)[span_130](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q28" value="A"> A) 60 কিমি[span_131](start_span)[span_131](end_span)</label>
+                <label class="option-label"><input type="radio" name="q28" value="B"> B) 80 কিমি[span_132](start_span)[span_132](end_span)</label>
+                <label class="option-label"><input type="radio" name="q28" value="C"> C) 120 কিমি[span_133](start_span)[span_133](end_span)</label>
+                <label class="option-label"><input type="radio" name="q28" value="D"> D) 240 কিমি[span_134](start_span)[span_134](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="29" data-answer="D">
+            <div class="question-text">29. বার্ষিক পরীক্ষায় A 70% নম্বর পেয়ে প্রথম স্থান অধিকার করে এবং B পায় A এর প্রাপ্ত নম্বর অপেক্ষা 10% কম, দ্বিতীয় স্থানাধিকারী B এর প্রাপ্ত নম্বর 630 হলে, মোট কত নম্বরের পরীক্ষা হয়েছিল?[span_135](start_span)[span_135](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q29" value="A"> A) 850[span_136](start_span)[span_136](end_span)</label>
+                <label class="option-label"><input type="radio" name="q29" value="B"> B) 900[span_137](start_span)[span_137](end_span)</label>
+                <label class="option-label"><input type="radio" name="q29" value="C"> C) 950[span_138](start_span)[span_138](end_span)</label>
+                <label class="option-label"><input type="radio" name="q29" value="D"> D) 1000[span_139](start_span)[span_139](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="30" data-answer="C">
+            <div class="question-text">30. 1995 সালের 1 লা জানুয়ারি রবিবার। তাহলে 1995 সালে কটি রবিবার ছিল?[span_140](start_span)[span_140](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q30" value="A"> A) 50[span_141](start_span)[span_141](end_span)</label>
+                <label class="option-label"><input type="radio" name="q30" value="B"> B) 51[span_142](start_span)[span_142](end_span)</label>
+                <label class="option-label"><input type="radio" name="q30" value="C"> C) 52[span_143](start_span)[span_143](end_span)</label>
+                <label class="option-label"><input type="radio" name="q30" value="D"> D) 53[span_144](start_span)[span_144](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="31" data-answer="B">
+            <div class="question-text">31. চার বছর পূর্বে পিতা ও পুত্রের বয়সের গড় ছিল 27.5 বছর। বর্তমানে পুত্র এবং পিতার বয়সের অনুপাত 5:16, এখন পুত্রের বয়স কত?[span_145](start_span)[span_145](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q31" value="A"> A) 15[span_146](start_span)[span_146](end_span)</label>
+                <label class="option-label"><input type="radio" name="q31" value="B"> B) 16[span_147](start_span)[span_147](end_span)</label>
+                <label class="option-label"><input type="radio" name="q31" value="C"> C) 18[span_148](start_span)[span_148](end_span)</label>
+                <label class="option-label"><input type="radio" name="q31" value="D"> D) 45[span_149](start_span)[span_149](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="32" data-answer="D">
+            <div class="question-text">32. তিনটি সংখ্যার অনুপাত 3:4:6 এবং তাদের ল.সা.গু. 180 হলে, ছোট সংখ্যাটি কত?[span_150](start_span)[span_150](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q32" value="A"> A) 15[span_151](start_span)[span_151](end_span)</label>
+                <label class="option-label"><input type="radio" name="q32" value="B"> B) 30[span_152](start_span)[span_152](end_span)</label>
+                <label class="option-label"><input type="radio" name="q32" value="C"> C) 36[span_153](start_span)[span_153](end_span)</label>
+                <label class="option-label"><input type="radio" name="q32" value="D"> D) 45[span_154](start_span)[span_154](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="33" data-answer="B">
+            <div class="question-text">33. 12 জন ব্যক্তি 8 দিনে কোনও কাজ করতে পারেন। তারা কাজ শুরু করার 3 দিন পরে আরও 3 জন তাদের সঙ্গে যোগ দিলেন। কতদিনে বাকি কাজ শেষ হবে?[span_155](start_span)[span_155](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q33" value="A"> A) 2[span_156](start_span)[span_156](end_span)</label>
+                <label class="option-label"><input type="radio" name="q33" value="B"> B) 4[span_157](start_span)[span_157](end_span)</label>
+                <label class="option-label"><input type="radio" name="q33" value="C"> C) 6[span_158](start_span)[span_158](end_span)</label>
+                <label class="option-label"><input type="radio" name="q33" value="D"> D) 8[span_159](start_span)[span_159](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="34" data-answer="C">
+            <div class="question-text">34. 18টি বস্তুর ক্রয়মূল্য 15টি বস্তুর বিক্রয়মূল্যের সমান। লাভের শতকরা হার কত?[span_160](start_span)[span_160](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q34" value="A"> A) 15[span_161](start_span)[span_161](end_span)</label>
+                <label class="option-label"><input type="radio" name="q34" value="B"> B) 8[span_162](start_span)[span_162](end_span)</label>
+                <label class="option-label"><input type="radio" name="q34" value="C"> C) 20[span_163](start_span)[span_163](end_span)</label>
+                <label class="option-label"><input type="radio" name="q34" value="D"> D) 25[span_164](start_span)[span_164](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="35" data-answer="A">
+            <div class="question-text">35. রাম, যদু ও আলি যথাক্রমে 800 টাকা, 600 টাকা ও 1000 টাকা দিয়ে একটি ব্যবসায় নামে। মোট 480 টাকা লাভ হলে যদুর লভ্যাংশ কত?[span_165](start_span)[span_165](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q35" value="A"> A) 120 টাকা[span_166](start_span)[span_166](end_span)</label>
+                <label class="option-label"><input type="radio" name="q35" value="B"> B) 140 টাকা[span_167](start_span)[span_167](end_span)</label>
+                <label class="option-label"><input type="radio" name="q35" value="C"> C) 160 টাকা[span_168](start_span)[span_168](end_span)</label>
+                <label class="option-label"><input type="radio" name="q35" value="D"> D) 200 টাকা[span_169](start_span)[span_169](end_span)</label>
+            </div>
+        </div>
+
+        <!-- বাংলা -->
+        <div class="section-title">বাংলা</div>
+
+        <div class="question-box" data-qno="36" data-answer="B">
+            <div class="question-text">36. রাজা রামমোহন রচিত বাংলা ব্যাকরণের নাম কি?[span_170](start_span)[span_170](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q36" value="A"> A) মাগধীয় ব্যাকরণ[span_171](start_span)[span_171](end_span)</label>
+                <label class="option-label"><input type="radio" name="q36" value="B"> B) গৌড়ীয় ব্যাকরণ[span_172](start_span)[span_172](end_span)</label>
+                <label class="option-label"><input type="radio" name="q36" value="C"> C) মাতৃভাষা ব্যাকরণ[span_173](start_span)[span_173](end_span)</label>
+                <label class="option-label"><input type="radio" name="q36" value="D"> D) ভাষা ও ব্যাকরণ[span_174](start_span)[span_174](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="37" data-answer="D">
+            <div class="question-text">37. 'লহরি' শব্দের অর্থ কি?[span_175](start_span)[span_175](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q37" value="A"> A) সুর[span_176](start_span)[span_176](end_span)</label>
+                <label class="option-label"><input type="radio" name="q37" value="B"> B) গান[span_177](start_span)[span_177](end_span)</label>
+                <label class="option-label"><input type="radio" name="q37" value="C"> C) कविता[span_178](start_span)[span_178](end_span)</label>
+                <label class="option-label"><input type="radio" name="q37" value="D"> D) ঢেউ[span_179](start_span)[span_179](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="38" data-answer="C">
+            <div class="question-text">38. কোন শব্দটি 'নদী' শব্দের প্রতিশব্দ?[span_180](start_span)[span_180](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q38" value="A"> A) নলিনী[span_181](start_span)[span_181](end_span)</label>
+                <label class="option-label"><input type="radio" name="q38" value="B"> B) নীলিমা[span_182](start_span)[span_182](end_span)</label>
+                <label class="option-label"><input type="radio" name="q38" value="C"> C) তটিনী[span_183](start_span)[span_183](end_span)</label>
+                <label class="option-label"><input type="radio" name="q38" value="D"> D) তনিমা[span_184](start_span)[span_184](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="39" data-answer="B">
+            <div class="question-text">39. 'শিষ্টাচার'-এর সমার্থক শব্দ কোনটি?[span_185](start_span)[span_185](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q39" value="A"> A) নিষ্ঠা[span_186](start_span)[span_186](end_span)</label>
+                <label class="option-label"><input type="radio" name="q39" value="B"> B) সদাচার[span_187](start_span)[span_187](end_span)</label>
+                <label class="option-label"><input type="radio" name="q39" value="C"> C) সততা[span_188](start_span)[span_188](end_span)</label>
+                <label class="option-label"><input type="radio" name="q39" value="D"> D) সংযম[span_189](start_span)[span_189](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="40" data-answer="C">
+            <div class="question-text">40. 'অর্বাচিন' শব্দের বিপরীত শব্দ কোনটি?[span_190](start_span)[span_190](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q40" value="A"> A) নবীন[span_191](start_span)[span_191](end_span)</label>
+                <label class="option-label"><input type="radio" name="q40" value="B"> B) নির্বাচিত[span_192](start_span)[span_192](end_span)</label>
+                <label class="option-label"><input type="radio" name="q40" value="C"> C) প্রাচীন[span_193](start_span)[span_193](end_span)</label>
+                <label class="option-label"><input type="radio" name="q40" value="D"> D) বোকা[span_194](start_span)[span_194](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="41" data-answer="B">
+            <div class="question-text">41. 'যার বসন আলগা'-এর বাক্য সংকোচন-[span_195](start_span)[span_195](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q41" value="A"> A) আলগা বসন[span_196](start_span)[span_196](end_span)</label>
+                <label class="option-label"><input type="radio" name="q41" value="B"> B) অসংবৃত[span_197](start_span)[span_197](end_span)</label>
+                <label class="option-label"><input type="radio" name="q41" value="C"> C) লজ্জাহীন[span_198](start_span)[span_198](end_span)</label>
+                <label class="option-label"><input type="radio" name="q41" value="D"> D) সংযুক্তহীনতা[span_199](start_span)[span_199](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="42" data-answer="C">
+            <div class="question-text">42. কোন বানানটি শুদ্ধ?[span_200](start_span)[span_200](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q42" value="A"> A) নভশ্চারী[span_201](start_span)[span_201](end_span)</label>
+                <label class="option-label"><input type="radio" name="q42" value="B"> B) নাভোশ্চারী[span_202](start_span)[span_202](end_span)</label>
+                <label class="option-label"><input type="radio" name="q42" value="C"> C) নভোচারী[span_203](start_span)[span_203](end_span)</label>
+                <label class="option-label"><input type="radio" name="q42" value="D"> D) নভচারী[span_204](start_span)[span_204](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="43" data-answer="A">
+            <div class="question-text">43. 'শিরে-সংক্রান্তি' বাগধারার অর্থ কী?[span_205](start_span)[span_205](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q43" value="A"> A) আসন্ন বিপদ</label>
+                <label class="option-label"><input type="radio" name="q43" value="B"> B) মাথার বোঝা[span_206](start_span)[span_206](end_span)</label>
+                <label class="option-label"><input type="radio" name="q43" value="C"> C) অসম্ভব ঘটনা[span_207](start_span)[span_207](end_span)</label>
+                <label class="option-label"><input type="radio" name="q43" value="D"> D) প্রচণ্ড লড়াই</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="44" data-answer="C">
+            <div class="question-text">44. 'ব্যাঙের সর্দি' অর্থ কী?[span_208](start_span)[span_208](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q44" value="A"> A) রোগ বিশেষ[span_209](start_span)[span_209](end_span)</label>
+                <label class="option-label"><input type="radio" name="q44" value="B"> B) সম্ভাব্য ঘটনা[span_210](start_span)[span_210](end_span)</label>
+                <label class="option-label"><input type="radio" name="q44" value="C"> C) অসম্ভব ঘটনা[span_211](start_span)[span_211](end_span)</label>
+                <label class="option-label"><input type="radio" name="q44" value="D"> D) প্রতারণা[span_212](start_span)[span_212](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="45" data-answer="B">
+            <div class="question-text">45. কোনটি কৃৎ প্রত্যয়?[span_213](start_span)[span_213](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q45" value="A"> A) ঢাকা + আই[span_214](start_span)[span_214](end_span)</label>
+                <label class="option-label"><input type="radio" name="q45" value="B"> B) রাখ্ + আল[span_215](start_span)[span_215](end_span)</label>
+                <label class="option-label"><input type="radio" name="q45" value="C"> C) জাল + উয়া[span_216](start_span)[span_216](end_span)</label>
+                <label class="option-label"><input type="radio" name="q45" value="D"> D) ইরান + ই[span_217](start_span)[span_217](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="46" data-answer="A">
+            <div class="question-text">46. "তুমি এলে আমি যাব" – এখানে 'তুমি' কোন কর্তার উদাহরণ?[span_218](start_span)[span_218](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q46" value="A"> A) নিরপেক্ষ কর্তা[span_219](start_span)[span_219](end_span)</label>
+                <label class="option-label"><input type="radio" name="q46" value="B"> B) সমধাতুজ কর্তা[span_220](start_span)[span_220](end_span)</label>
+                <label class="option-label"><input type="radio" name="q46" value="C"> C) ব্যতিহার কর্তা[span_221](start_span)[span_221](end_span)</label>
+                <label class="option-label"><input type="radio" name="q46" value="D"> D) কোনটিই নয়[span_222](start_span)[span_222](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="47" data-answer="A">
+            <div class="question-text">47. "ওরে ভাই, ফাগুন লেগেছে বনে বনে" – এখানে অ-কারক পদটি হলো:[span_223](start_span)[span_223](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q47" value="A"> A) ওরে ভাই[span_224](start_span)[span_224](end_span)</label>
+                <label class="option-label"><input type="radio" name="q47" value="B"> B) আগুন[span_225](start_span)[span_225](end_span)</label>
+                <label class="option-label"><input type="radio" name="q47" value="C"> C) লেগেছে[span_226](start_span)[span_226](end_span)</label>
+                <label class="option-label"><input type="radio" name="q47" value="D"> D) বনে বনে[span_227](start_span)[span_227](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="48" data-answer="D">
+            <div class="question-text">48. কর্মধারয় সমাসে কোন পদ প্রধান হয়?[span_228](start_span)[span_228](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q48" value="A"> A) পূর্বপদ[span_229](start_span)[span_229](end_span)</label>
+                <label class="option-label"><input type="radio" name="q48" value="B"> B) উভয়পদ[span_230](start_span)[span_230](end_span)</label>
+                <label class="option-label"><input type="radio" name="q48" value="C"> C) অন্যপদ[span_231](start_span)[span_231](end_span)</label>
+                <label class="option-label"><input type="radio" name="q48" value="D"> D) পরপদ[span_232](start_span)[span_232](end_span)</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="49" data-answer="D">
+            <div class="question-text">49. 'পৃথ্বীশ' শব্দটির সঠিক সন্ধিবিচ্ছেদ হলো:[span_233](start_span)[span_233](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q49" value="A"> A) পৃথ্বি + ইশ[span_234](start_span)[span_234](end_span)</label>
+                <label class="option-label"><input type="radio" name="q49" value="B"> B) $137+\overline{2}4$[span_235](start_span)[span_235](end_span)</label>
+                <label class="option-label"><input type="radio" name="q49" value="C"> C) পৃথ্বি + ঈশ[span_236](start_span)[span_236](end_span)</label>
+                <label class="option-label"><input type="radio" name="q49" value="D"> D) পৃথ্বী + ঈশ</label>
+            </div>
+        </div>
+
+        <div class="question-box" data-qno="50" data-answer="C">
+            <div class="question-text">50. 'মৃত্যুঞ্জয়ী' শব্দটির সঠিক সন্ধিবিচ্ছেদ হলো:[span_237](start_span)[span_237](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q50" value="A"> A) মৃত্যু + জয়ী[span_238](start_span)[span_238](end_span)</label>
+                <label class="option-label"><input type="radio" name="q50" value="B"> B) মৃত্যুন্ + জয়ী[span_239](start_span)[span_239](end_span)</label>
+                <label class="option-label"><input type="radio" name="q50" value="C"> C) মৃত্যুম্ + জয়ী</label>
+                <label class="option-label"><input type="radio" name="q50" value="D"> D) মৃত্যুঃ + জয়ী[span_240](start_span)[span_240](end_span)</label>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="button" id="submitBtn" class="btn-submit" onclick="calculateScore(true)">Submit Test</button>
+    </form>
+
+    <div id="result-box"></div>
+</div>
+
+<script>
+// Timer Logic (40 minutes = 2400 seconds)
+let totalTime = 40 * 60; 
+let timerInterval;
+let testSubmitted = false;
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        if (testSubmitted) {
+            clearInterval(timerInterval);
+            return;
+        }
+
+        totalTime--;
+        
+        let minutes = Math.floor(totalTime / 60);
+        let seconds = totalTime % 60;
+
+        // Pad zeros for uniform display
+        minutes = minutes < 10 ? '০' + convertToBanglaNum(minutes) : convertToBanglaNum(minutes);
+        seconds = seconds < 10 ? '০' + convertToBanglaNum(seconds) : convertToBanglaNum(seconds);
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        timerDisplay.innerHTML = `অবশিষ্ট সময়: ${minutes}:${seconds} মিনিট`;
+
+        // Turn timer red when less than 5 minutes left (300 seconds)
+        if (totalTime <= 300) {
+            timerDisplay.classList.add('timer-low');
+        }
+
+        // Auto submit when time runs out
+        if (totalTime <= 0) {
+            clearInterval(timerInterval);
+            alert("আপনার নির্ধারিত সময় শেষ হয়ে গেছে! উত্তরপত্রটি স্বয়ংক্রিয়ভাবে সাবমিট করা হচ্ছে।");
+            calculateScore(false); // false indicates auto-submission
+        }
+    }, 1000);
+}
+
+// Helper function to convert English numbers to Bangla numbers for display
+function convertToBanglaNum(num) {
+    const banglaDigits = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+    return num.toString().split('').map(digit => banglaDigits[digit] || digit).join('');
+}
+
+function calculateScore(isManual) {
+    if(testSubmitted) return;
+    
+    // If manual submit click, confirm with candidate
+    if (isManual) {
+        const confirmSubmit = confirm("আপনি কি নিশ্চিত যে আপনার পরীক্ষাটি সাবমিট করতে চান?");
+        if (!confirmSubmit) return;
+    }
+
+    testSubmitted = true;
+    clearInterval(timerInterval);
+    
+    // Disable submit button and inputs after completion
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitBtn').innerText = "Test Completed";
+    document.getElementById('timerDisplay').innerHTML = "পরীক্ষা শেষ হয়েছে";
+    document.getElementById('timerDisplay').classList.remove('timer-low');
+
+    const questions = document.querySelectorAll('.question-box');
+    let totalScore = 0;
+    let correctCount = 0;
+    let incorrectCount = 0;
+    let unattemptedCount = 0;
+
+    questions.forEach(box => {
+        const correctAns = box.getAttribute('data-answer');
+        const qName = 'q' + box.getAttribute('data-qno');
+        const selectedOpt = box.querySelector(`input[name="${qName}"]:checked`);
+        const allLabels = box.querySelectorAll('.option-label');
+
+        // Disable all inputs so candidate cannot alter options after submission
+        box.querySelectorAll('input').forEach(input => input.disabled = true);
+
+        if (selectedOpt) {
+            const userAns = selectedOpt.value;
+            if (userAns === correctAns) {
+                totalScore += 1;
+                correctCount++;
+                selectedOpt.parentElement.classList.add('correct');
+            } else {
+                totalScore -= 0.25;
+                incorrectCount++;
+                selectedOpt.parentElement.classList.add('incorrect');
+                
+                // Show the right answer in green
+                allLabels.forEach(label => {
+                    if(label.querySelector(`input[value="${correctAns}"]`)) {
+                        label.classList.add('correct');
+                    }
+                });
+            }
+        } else {
+            unattemptedCount++;
+            // Highlight right answer for unattempted questions
+            allLabels.forEach(label => {
+                if(label.querySelector(`input[value="${correctAns}"]`)) {
+                    label.classList.add('correct');
+                }
+            });
+        }
+    });
+
+    // Final Statistics Display
+    const resultBox = document.getElementById('result-box');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `
+        <p style="margin-top:0; font-size:1.1em; color:#2980b9;">মক টেস্টের ফলাফল</p>
+        <hr style="border: 0; border-top: 1px solid #b4cedd; margin: 15px 0;">
+        <p style="color:#2c3e50; font-size:1.25em; margin-bottom:10px;">আপনার প্রাপ্ত মোট স্কোর: <span style="color:#27ae60;">${totalScore.toFixed(2)}</span> / 35</p>
+        <p style="font-size:0.8em; color:#555; font-weight: normal; margin:0;">
+            সঠিক উত্তর: <span style="color:#27ae60; font-weight:bold;">${correctCount}</span> | 
+            ভুল উত্তর: <span style="color:#c0392b; font-weight:bold;">${incorrectCount}</span> | 
+            উত্তর দেওয়া হয়নি: <span style="color:#7f8c8d; font-weight:bold;">${unattemptedCount}</span>
+        </p>
+    `;
+    
+    // Smooth scroll down to view performance card
+    resultBox.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Automatically start timer on page load
+window.onload = startTimer;
+</script>
+
+</body>
+</html>
